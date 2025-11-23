@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { employeeService } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import EmployeeTaskList from '../components/EmployeeTaskList';
+import EmployeeProfile from '../components/EmployeeProfile';
 import '../styles/Dashboard.css';
 
 const EmployeeDashboard = () => {
@@ -37,11 +38,13 @@ const EmployeeDashboard = () => {
 
   const getFilteredTasks = () => {
     if (activeTab === 'assigned') {
-      return tasks.filter(t => t.status === 'pending' || t.status === 'in_progress');
+      return tasks.filter(t => (t.status === 'pending' || t.status === 'in_progress') && t.approvalStatus !== 'rejected');
     } else if (activeTab === 'completed') {
-      return tasks.filter(t => t.status === 'completed');
+      return tasks.filter(t => t.status === 'completed' && t.approvalStatus !== 'rejected');
     } else if (activeTab === 'pending') {
-      return tasks.filter(t => t.status === 'pending');
+      return tasks.filter(t => t.status === 'pending' && t.approvalStatus !== 'rejected');
+    } else if (activeTab === 'in_progress') {
+      return tasks.filter(t => (t.status === 'in_progress' || t.approvalStatus === 'rejected'));
     }
     return tasks;
   };
@@ -96,6 +99,12 @@ const EmployeeDashboard = () => {
           Assigned Tasks
         </button>
         <button
+          className={activeTab === 'in_progress' ? 'tab active' : 'tab'}
+          onClick={() => setActiveTab('in_progress')}
+        >
+          In Progress
+        </button>
+        <button
           className={activeTab === 'completed' ? 'tab active' : 'tab'}
           onClick={() => setActiveTab('completed')}
         >
@@ -107,6 +116,12 @@ const EmployeeDashboard = () => {
         >
           Pending Tasks
         </button>
+        <button
+          className={activeTab === 'profile' ? 'tab active' : 'tab'}
+          onClick={() => setActiveTab('profile')}
+        >
+          My Profile
+        </button>
       </div>
 
       <div className="dashboard-content">
@@ -115,6 +130,8 @@ const EmployeeDashboard = () => {
             <div className="loading-spinner"></div>
             <p>Loading tasks...</p>
           </div>
+        ) : activeTab === 'profile' ? (
+          <EmployeeProfile />
         ) : (
           <EmployeeTaskList
             tasks={getFilteredTasks()}

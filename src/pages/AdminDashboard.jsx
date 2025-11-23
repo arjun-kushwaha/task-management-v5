@@ -52,11 +52,11 @@ const AdminDashboard = () => {
 
   const getFilteredTasks = () => {
     if (activeTab === 'pending') {
-      return tasks.filter(t => t.status === 'pending');
+      return tasks.filter(t => t.status === 'pending' && t.approvalStatus !== 'rejected');
     } else if (activeTab === 'in_progress') {
-      return tasks.filter(t => t.status === 'in_progress');
+      return tasks.filter(t => t.status === 'in_progress' || t.approvalStatus === 'rejected');
     } else if (activeTab === 'completed') {
-      return tasks.filter(t => t.status === 'completed');
+      return tasks.filter(t => t.status === 'completed' && t.approvalStatus !== 'rejected');
     } else if (activeTab === 'all') {
       return tasks;
     }

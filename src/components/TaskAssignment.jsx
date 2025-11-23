@@ -53,10 +53,6 @@ const TaskAssignment = ({ onTaskCreated }) => {
 
     if (response.success) {
       setToast({ message: 'Task assigned successfully!', type: 'success' });
-      setTimeout(() => {
-          onTaskCreated();
-       }, 3000);
-       
       setFormData({
         client_id: '',
         task_category: '',
@@ -66,9 +62,11 @@ const TaskAssignment = ({ onTaskCreated }) => {
         priority: 'medium',
         created_by: loggedInUser.id
       });
-      if (onTaskCreated) {
-        onTaskCreated();
-      }
+      setTimeout(() => {
+        if (onTaskCreated) {
+          onTaskCreated();
+        }
+      }, 2000);
     } else {
       setToast({ message: response.message || 'Failed to create task', type: 'error' });
     }

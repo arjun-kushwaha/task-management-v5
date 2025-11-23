@@ -15,7 +15,6 @@ const ClientManagement = () => {
   const [searchTerm, setSearchTerm] = useState('');
 
   useEffect(() => {
-     setToast({ message: 'Testing toast message', type: 'success' });
     loadClients();
   }, []);
 
